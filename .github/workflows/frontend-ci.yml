@@ -1,0 +1,35 @@
+name: Frontend CI
+
+on:
+  push:
+    branches: [main, dev]
+    paths: ["frontend-react/**"]
+  pull_request:
+    branches: [main, dev]
+    paths: ["frontend-react/**"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend-react
+
+    steps:
+      - name: Récupérer le code
+        uses: actions/checkout@v4
+
+      - name: Installer Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: frontend-react/package-lock.json
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Build de production (vérifie que le projet compile sans erreur)
+        run: npm run build
+        env:
+          VITE_API_URL: http://localhost:4000/api
