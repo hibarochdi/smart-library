@@ -3,10 +3,8 @@ name: Backend CI
 on:
   push:
     branches: [main, dev]
-    paths: ["backend/**"]
   pull_request:
     branches: [main, dev]
-    paths: ["backend/**"]
 
 jobs:
   build-and-check:
@@ -16,7 +14,7 @@ jobs:
         working-directory: backend
 
     steps:
-      - name: Récupérer le code
+      - name: Recuperer le code
         uses: actions/checkout@v4
 
       - name: Installer Node.js
@@ -24,13 +22,9 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Installer les dépendances
+      - name: Installer les dependances
         run: npm install
 
-      - name: Vérifier la syntaxe de tous les fichiers JS
+      - name: Verifier la syntaxe de tous les fichiers JS
         run: |
           find . -name "*.js" -not -path "./node_modules/*" -print0 | xargs -0 -n1 node --check
-
-      # Si tu ajoutes des tests plus tard (npm test), décommente :
-      # - name: Lancer les tests
-      #   run: npm test

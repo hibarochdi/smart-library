@@ -3,10 +3,8 @@ name: Frontend CI
 on:
   push:
     branches: [main, dev]
-    paths: ["frontend-react/**"]
   pull_request:
     branches: [main, dev]
-    paths: ["frontend-react/**"]
 
 jobs:
   build:
@@ -16,7 +14,7 @@ jobs:
         working-directory: frontend-react
 
     steps:
-      - name: Récupérer le code
+      - name: Recuperer le code
         uses: actions/checkout@v4
 
       - name: Installer Node.js
@@ -24,10 +22,10 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Installer les dépendances
+      - name: Installer les dependances
         run: npm install
 
-      - name: Build de production (vérifie que le projet compile sans erreur)
+      - name: Build de production
         run: npm run build
         env:
           VITE_API_URL: http://localhost:4000/api
